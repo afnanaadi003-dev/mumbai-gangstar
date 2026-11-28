@@ -1,1 +1,985 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MUMBAI GANGSTER // LIVE PRODUCTION SCRIPT</title>
+    <!-- Google Fonts: Courier Prime for authentic screenplay, JetBrains Mono for telemetry, Inter for UI -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tone.js for procedural monsoon rain, thunder & noir drone ambience -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        script: ['"Courier Prime"', 'Courier', 'monospace'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        noir: {
+                            950: '#070709',
+                            900: '#0d0e12',
+                            850: '#13151b',
+                            800: '#1a1d24',
+                            700: '#272b36',
+                        },
+                        crimson: {
+                            500: '#e11d48',
+                            600: '#be123c',
+                            900: '#4c0519',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    },
+                    animation: {
+                        'pulse-fast': 'pulse 1.2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar for Noir Aesthetic */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(13, 14, 18, 0.5);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #272b36;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #e11d48;
+        }
 
+        /* Screenplay Indentation & Authentic Layout Rules */
+        .sp-scene-heading {
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+            padding: 0.4rem 0.75rem;
+            border-left: 3px solid #e11d48;
+        }
+        .sp-action {
+            margin-bottom: 1rem;
+            line-height: 1.65;
+        }
+        .sp-character {
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-top: 1.15rem;
+            margin-bottom: 0.1rem;
+            padding-left: 34%;
+            letter-spacing: 0.05em;
+        }
+        .sp-parenthetical {
+            font-style: italic;
+            padding-left: 26%;
+            padding-right: 22%;
+            margin-bottom: 0.15rem;
+            opacity: 0.85;
+        }
+        .sp-dialogue {
+            padding-left: 16%;
+            padding-right: 16%;
+            margin-bottom: 1rem;
+            line-height: 1.55;
+        }
+        .sp-transition {
+            font-weight: 700;
+            text-transform: uppercase;
+            text-align: right;
+            margin-top: 1.25rem;
+            margin-bottom: 1.25rem;
+            letter-spacing: 0.05em;
+        }
+
+        @media (max-width: 640px) {
+            .sp-character { padding-left: 22%; }
+            .sp-parenthetical { padding-left: 14%; padding-right: 10%; }
+            .sp-dialogue { padding-left: 8%; padding-right: 6%; }
+        }
+
+        /* Actor Highlight Mode */
+        .dialogue-block {
+            transition: all 0.25s ease;
+            border-radius: 0.5rem;
+            padding-top: 0.25rem;
+            padding-bottom: 0.25rem;
+        }
+        .dialogue-block.highlighted {
+            background: rgba(245, 158, 11, 0.14);
+            border-left: 3px solid #f59e0b;
+            box-shadow: 0 0 20px rgba(245, 158, 11, 0.08);
+        }
+        .dialogue-block.dimmed {
+            opacity: 0.32;
+        }
+
+        /* Subtle Film Grain Overlay */
+        .film-grain {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+    </style>
+</head>
+<body class="bg-stone-100 text-stone-900 dark:bg-noir-950 dark:text-stone-200 font-sans antialiased transition-colors duration-300 min-h-screen flex flex-col selection:bg-crimson-500 selection:text-white">
+
+    <!-- TOP LIVE PRODUCTION TELEMETRY BAR -->
+    <header class="sticky top-0 z-40 bg-white/95 dark:bg-noir-900/95 backdrop-blur-md border-b border-stone-300 dark:border-noir-700 shadow-lg">
+        <div class="max-w-[1600px] mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+            
+            <!-- Left: Live Feed Status & Production Identity -->
+            <div class="flex items-center gap-3">
+                <div class="flex items-center gap-2 bg-crimson-500/10 border border-crimson-500/40 px-2.5 py-1 rounded-md">
+                    <span class="w-2.5 h-2.5 rounded-full bg-crimson-500 animate-pulse-fast shadow-[0_0_8px_#e11d48]"></span>
+                    <span class="font-mono text-[11px] font-bold tracking-wider text-crimson-600 dark:text-crimson-500 uppercase">LIVE SCRIPT FEED</span>
+                </div>
+                <div class="hidden sm:block h-4 w-[1px] bg-stone-300 dark:bg-noir-700"></div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="font-extrabold tracking-tight text-sm sm:text-base uppercase text-stone-900 dark:text-white">
+                            MUMBAI GANGSTER
+                        </h1>
+                        <span class="font-mono text-[11px] px-1.5 py-0.5 rounded bg-gold-500/15 text-gold-600 dark:text-gold-400 border border-gold-500/30 font-semibold">
+                            CH. 69 // SC. <span id="header-scene-num">478</span>
+                        </span>
+                    </div>
+                    <p class="font-mono text-[10px] text-stone-500 dark:text-stone-400 hidden md:block">
+                        UNIT A • CAM: ARRI ALEXA 35 (ANAMORPHIC) • TAKE 04 • <span id="live-clock" class="text-gold-600 dark:text-gold-400">02:41:18 IST</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Right: Global Interactive Controls -->
+            <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+                
+                <!-- Audio / Ambience Visualizer & Toggle -->
+                <button id="btn-ambience" onclick="toggleAmbience()" class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-mono font-medium border border-stone-300 dark:border-noir-700 bg-stone-100 dark:bg-noir-850 hover:border-gold-500/60 transition-all" title="Toggle Monsoon & Noir Drone Synth">
+                    <div id="visualizer-bars" class="flex items-end gap-[2px] h-3.5 w-5">
+                        <span class="w-1 bg-stone-400 dark:bg-stone-600 h-1.5 rounded-t transition-all duration-150"></span>
+                        <span class="w-1 bg-stone-400 dark:bg-stone-600 h-3 rounded-t transition-all duration-150"></span>
+                        <span class="w-1 bg-stone-400 dark:bg-stone-600 h-2 rounded-t transition-all duration-150"></span>
+                        <span class="w-1 bg-stone-400 dark:bg-stone-600 h-2.5 rounded-t transition-all duration-150"></span>
+                    </div>
+                    <span id="ambience-label" class="hidden sm:inline">SET AUDIO: OFF</span>
+                </button>
+
+                <!-- Teleprompter Toggle -->
+                <button id="btn-teleprompter" onclick="toggleTeleprompter()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-medium border border-stone-300 dark:border-noir-700 bg-stone-100 dark:bg-noir-850 hover:border-crimson-500/60 transition-all">
+                    <svg class="w-3.5 h-3.5 text-crimson-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    <span>PROMPTER</span>
+                </button>
+
+                <!-- Live Broadcast Simulation Mode -->
+                <button id="btn-live-sim" onclick="toggleLiveStreamMode()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-bold bg-crimson-600 hover:bg-crimson-500 text-white shadow-sm shadow-crimson-600/30 transition-all">
+                    <span class="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span>
+                    <span id="live-sim-label">LIVE SYNC</span>
+                </button>
+
+                <!-- Day / Night Noir Theme Toggle -->
+                <button id="btn-theme" onclick="toggleTheme()" class="p-1.5 rounded-lg border border-stone-300 dark:border-noir-700 bg-stone-100 dark:bg-noir-850 text-stone-700 dark:text-gold-400 hover:border-gold-500/50 transition-all" title="Toggle Day / Night Noir Mode">
+                    <!-- Sun icon (shown in dark mode) -->
+                    <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                    <!-- Moon icon (shown in light mode) -->
+                    <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Secondary Teleprompter & Live Feed Ticker Bar (Expandable/Contextual) -->
+        <div id="teleprompter-bar" class="hidden bg-noir-900 border-t border-noir-700 px-4 py-2 text-xs font-mono text-stone-300">
+            <div class="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <span class="text-gold-400 font-bold uppercase tracking-wider">TELEPROMPTER ACTIVE</span>
+                    <span class="text-stone-500">|</span>
+                    <label for="wpm-slider" class="text-stone-400">PACE: <span id="wpm-display" class="text-white font-bold">145 WPM</span></label>
+                    <input id="wpm-slider" type="range" min="60" max="280" value="145" oninput="updateWPM(this.value)" class="w-28 sm:w-40 accent-crimson-500 cursor-pointer">
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="scrollToTopScript()" class="px-2.5 py-1 rounded bg-noir-800 hover:bg-noir-700 text-stone-300 border border-noir-700">TOP OF SCENE</button>
+                    <button onclick="toggleTeleprompter()" class="px-2.5 py-1 rounded bg-crimson-600/20 text-crimson-400 border border-crimson-500/40 hover:bg-crimson-600/30">STOP</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN WORKSPACE: 3-COLUMN RESPONSIVE GRID -->
+    <main class="flex-1 max-w-[1600px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 p-3 sm:p-6">
+
+        <!-- LEFT SIDEBAR: SCENE NAVIGATOR & TABLE-READ ACTOR FILTER (3 COLS ON LG) -->
+        <aside class="lg:col-span-3 flex flex-col gap-4 order-2 lg:order-1">
+            
+            <!-- Scene Switcher Card -->
+            <div class="bg-white dark:bg-noir-900 border border-stone-300 dark:border-noir-700 rounded-xl p-4 shadow-sm">
+                <div class="flex items-center justify-between mb-3">
+                    <h2 class="font-mono text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">CHAPTER 69 // REEL</h2>
+                    <span class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">LOCKED PAGES</span>
+                </div>
+                <div class="space-y-2" id="scene-selector-list">
+                    <!-- Populated via JS -->
+                </div>
+                <button onclick="generateNextLiveBeat()" class="mt-3 w-full py-2.5 px-3 rounded-lg font-mono text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-crimson-600 to-crimson-500 hover:from-crimson-500 hover:to-crimson-400 text-white shadow-md shadow-crimson-600/20 flex items-center justify-center gap-2 transition-all active:scale-[0.99]">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                    <span>GENERATE NEXT LIVE BEAT</span>
+                </button>
+            </div>
+
+            <!-- Table Read / Character Highlighter -->
+            <div class="bg-white dark:bg-noir-900 border border-stone-300 dark:border-noir-700 rounded-xl p-4 shadow-sm">
+                <div class="flex items-center justify-between mb-2">
+                    <h2 class="font-mono text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">TABLE READ HIGHLIGHT</h2>
+                    <button onclick="setCharacterFilter('ALL')" class="font-mono text-[10px] text-gold-600 dark:text-gold-400 hover:underline">RESET</button>
+                </div>
+                <p class="text-xs text-stone-500 dark:text-stone-400 mb-3">Isolate actor lines & cues for live rehearsal:</p>
+                <div class="grid grid-cols-2 lg:grid-cols-1 gap-2" id="character-filter-list">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+
+            <!-- Mumbai Underworld Glossary / Slang Decoder -->
+            <div class="bg-white dark:bg-noir-900 border border-stone-300 dark:border-noir-700 rounded-xl p-4 shadow-sm">
+                <h2 class="font-mono text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400 mb-2.5">MUMBAIYA DIALECT KEY</h2>
+                <div class="space-y-2 text-xs">
+                    <div class="p-2 rounded-lg bg-stone-100 dark:bg-noir-850 border border-stone-200 dark:border-noir-800">
+                        <span class="font-mono font-bold text-gold-600 dark:text-gold-400">VASOOLI:</span>
+                        <span class="text-stone-600 dark:text-stone-300"> Extortion / territory collection tax.</span>
+                    </div>
+                    <div class="p-2 rounded-lg bg-stone-100 dark:bg-noir-850 border border-stone-200 dark:border-noir-800">
+                        <span class="font-mono font-bold text-gold-600 dark:text-gold-400">KHABRI:</span>
+                        <span class="text-stone-600 dark:text-stone-300"> Police informant / street mole.</span>
+                    </div>
+                    <div class="p-2 rounded-lg bg-stone-100 dark:bg-noir-850 border border-stone-200 dark:border-noir-800">
+                        <span class="font-mono font-bold text-gold-600 dark:text-gold-400">SUPARI:</span>
+                        <span class="text-stone-600 dark:text-stone-300"> Contract hit / assassination betel nut.</span>
+                    </div>
+                    <div class="p-2 rounded-lg bg-stone-100 dark:bg-noir-850 border border-stone-200 dark:border-noir-800">
+                        <span class="font-mono font-bold text-gold-600 dark:text-gold-400">KACCHA KHILADI:</span>
+                        <span class="text-stone-600 dark:text-stone-300"> Amateur / rookie player in the syndicate.</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- CENTER STAGE: AUTHENTIC INDUSTRY SCREENPLAY VIEWER (6 COLS ON LG) -->
+        <section class="lg:col-span-6 flex flex-col order-1 lg:order-2">
+            <!-- Script Paper Header Banner -->
+            <div class="bg-stone-200 dark:bg-noir-850 border border-b-0 border-stone-300 dark:border-noir-700 rounded-t-xl px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2 font-mono text-xs">
+                    <span class="px-2 py-0.5 rounded bg-crimson-500 text-white font-bold">PINK REVISION</span>
+                    <span class="text-stone-600 dark:text-stone-400">DRAFT v6.9.4</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="copyScriptToClipboard()" class="px-2.5 py-1 rounded-md text-xs font-mono bg-white dark:bg-noir-800 border border-stone-300 dark:border-noir-700 hover:border-gold-500 text-stone-700 dark:text-stone-300 transition-colors flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
+                        <span id="copy-btn-text">COPY SCRIPT</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Screenplay Page Container -->
+            <div id="script-scroll-container" class="bg-[#fdfbf7] dark:bg-[#111216] film-grain border border-stone-300 dark:border-noir-700 rounded-b-xl shadow-2xl p-5 sm:p-10 font-script text-[15px] sm:text-[16px] text-stone-900 dark:text-stone-100 overflow-y-auto max-h-[78vh] relative">
+                
+                <!-- Watermark -->
+                <div class="pointer-events-none select-none fixed inset-0 flex items-center justify-center opacity-[0.025] dark:opacity-[0.03] z-0">
+                    <span class="font-mono text-6xl sm:text-8xl font-black -rotate-12 tracking-widest">MUMBAI GANGSTER</span>
+                </div>
+
+                <!-- Title Block inside Page -->
+                <div class="border-b border-dashed border-stone-300 dark:border-noir-700 pb-4 mb-6 flex justify-between items-end font-mono text-xs text-stone-500 dark:text-stone-400 relative z-10">
+                    <div>
+                        <p class="font-bold text-stone-800 dark:text-stone-200">EPISODE / CHAPTER 69: "MONSOON RECKONING"</p>
+                        <p>WRITTEN BY: R. VERMA & A. KASHYAP</p>
+                    </div>
+                    <div class="text-right">
+                        <p id="page-number-badge" class="font-bold text-crimson-600 dark:text-crimson-500">PAGE 114</p>
+                        <p>INT/EXT. DONGI DOCKS</p>
+                    </div>
+                </div>
+
+                <!-- Dynamic Screenplay Content Rendered Here -->
+                <div id="screenplay-content" class="relative z-10">
+                    <!-- Populated via JS -->
+                </div>
+
+                <!-- Live Typing Indicator (Visible during Live Stream Mode) -->
+                <div id="live-typing-indicator" class="hidden mt-6 p-3 rounded-lg bg-crimson-500/10 border border-crimson-500/30 font-mono text-xs text-crimson-600 dark:text-crimson-400 flex items-center gap-3 relative z-10">
+                    <span class="flex gap-1">
+                        <span class="w-1.5 h-1.5 rounded-full bg-crimson-500 animate-bounce"></span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-crimson-500 animate-bounce" style="animation-delay: 0.15s"></span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-crimson-500 animate-bounce" style="animation-delay: 0.3s"></span>
+                    </span>
+                    <span>WRITERS' ROOM ON SET: STREAMING LIVE REVISION BEAT...</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- RIGHT SIDEBAR: DIRECTOR'S CONSOLE, SHOT LIST & LIVE REVISION EDITOR (3 COLS ON LG) -->
+        <aside class="lg:col-span-3 flex flex-col gap-4 order-3">
+            
+            <!-- Camera & Shot List Telemetry -->
+            <div class="bg-white dark:bg-noir-900 border border-stone-300 dark:border-noir-700 rounded-xl p-4 shadow-sm">
+                <div class="flex items-center justify-between mb-3">
+                    <h2 class="font-mono text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">DIRECTOR'S SHOT LIST</h2>
+                    <span class="font-mono text-[10px] text-crimson-500 font-bold">35MM ANAMORPHIC</span>
+                </div>
+                <div id="shot-list-container" class="space-y-2.5">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+
+            <!-- Sound & Lighting Cues -->
+            <div class="bg-white dark:bg-noir-900 border border-stone-300 dark:border-noir-700 rounded-xl p-4 shadow-sm">
+                <h2 class="font-mono text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400 mb-3">ATMOSPHERE & SOUND CUES</h2>
+                <div id="cues-container" class="space-y-2 text-xs">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+
+            <!-- Live Script Revision / Director's Note Injector -->
+            <div class="bg-white dark:bg-noir-900 border border-gold-500/40 rounded-xl p-4 shadow-md">
+                <div class="flex items-center justify-between mb-2">
+                    <h2 class="font-mono text-xs font-bold uppercase tracking-wider text-gold-600 dark:text-gold-400 flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                        <span>ADD LIVE REVISION</span>
+                    </h2>
+                    <span class="font-mono text-[10px] text-stone-400">ON-SET EDIT</span>
+                </div>
+                <form onsubmit="handleAddRevision(event)" class="space-y-2.5">
+                    <div>
+                        <select id="rev-type" onchange="toggleCharacterInput()" class="w-full rounded-lg bg-stone-100 dark:bg-noir-850 border border-stone-300 dark:border-noir-700 px-2.5 py-1.5 text-xs font-mono focus:outline-none focus:border-gold-500">
+                            <option value="dialogue">CHARACTER DIALOGUE</option>
+                            <option value="action">ACTION / CAMERA BEAT</option>
+                            <option value="note">DIRECTOR'S MARGIN NOTE</option>
+                        </select>
+                    </div>
+                    <div id="rev-char-wrapper">
+                        <input id="rev-character" type="text" placeholder="CHARACTER (e.g., VIKRAM 'KALA' SHINDE)" value="VIKRAM 'KALA' SHINDE" class="w-full rounded-lg bg-stone-100 dark:bg-noir-850 border border-stone-300 dark:border-noir-700 px-2.5 py-1.5 text-xs font-mono uppercase focus:outline-none focus:border-gold-500">
+                    </div>
+                    <div>
+                        <input id="rev-parenthetical" type="text" placeholder="Parenthetical (optional, e.g., lighting a bidi)" class="w-full rounded-lg bg-stone-100 dark:bg-noir-850 border border-stone-300 dark:border-noir-700 px-2.5 py-1.5 text-xs font-script italic focus:outline-none focus:border-gold-500">
+                    </div>
+                    <div>
+                        <textarea id="rev-text" rows="3" required placeholder="Type new Mumbaiya dialogue or action beat..." class="w-full rounded-lg bg-stone-100 dark:bg-noir-850 border border-stone-300 dark:border-noir-700 px-2.5 py-1.5 text-xs font-script focus:outline-none focus:border-gold-500"></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-2 px-3 rounded-lg bg-gold-500 hover:bg-gold-400 text-noir-950 font-mono font-bold text-xs uppercase tracking-wider transition-colors shadow-sm">
+                        PUSH TO LIVE TELEPROMPTER
+                    </button>
+                </form>
+            </div>
+        </aside>
+    </main>
+
+    <!-- TOAST NOTIFICATION BANNER (Replaces alert()) -->
+    <div id="toast-banner" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-noir-900 border border-gold-500/60 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 font-mono text-xs">
+            <span class="w-2 h-2 rounded-full bg-gold-400 animate-ping"></span>
+            <span id="toast-message">Revision pushed to live script.</span>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. PRODUCTION DATABASE: CHAPTER 69 SCENES
+        // ==========================================
+        const scriptDatabase = {
+            477: {
+                sceneNumber: 477,
+                page: "PAGE 112",
+                title: "INT. BLACK MERCEDES S-CLASS (MOVING) - NIGHT",
+                summary: "Vikram & Ravi en route to Dongri Docks.",
+                duration: "01:45",
+                shots: [
+                    { code: "477A", lens: "40mm Anamorphic", desc: "Tight dashboard two-shot; sodium vapor streetlamps strobing across Vikram's scarred cheek." },
+                    { code: "477B", lens: "85mm Macro", desc: "Insert: Brass-knuckled fingers tapping a loaded 9mm Tokarev on the leather armrest." }
+                ],
+                cues: [
+                    { type: "AUDIO", detail: "Muffled windshield wipers + distant Mumbai local train horn." },
+                    { type: "LIGHTING", detail: "Amber sodium-vapor streaks + crimson dashboard glow." }
+                ],
+                blocks: [
+                    { type: "heading", text: "INT. BLACK MERCEDES S-CLASS (MOVING) - NIGHT (RAIN)" },
+                    { type: "action", text: "Torrential July monsoon lashes the bulletproof glass. Windshield wipers thump like a erratic heartbeat. Inside, the cabin smells of wet wool and expensive agarbatti." },
+                    { type: "dialogue", character: "RAVI", parenthetical: "gripping the wheel, eyes darting to rearview", text: "Kala Bhai, signals are dead near Mazgaon. Deshmukh has blocked the Eastern Freeway. If this is a trap, we won't even get a clean encounter." },
+                    { type: "dialogue", character: "VIKRAM 'KALA' SHINDE", parenthetical: "calmly cleaning his gold-rimmed aviator glasses", text: "Deshmukh is a sarkari kutta, Ravi. He barks when the Home Minister throws him a bone. Tonight, he's not here to shoot. He's here to collect his cut of the Dubai consignment." },
+                    { type: "dialogue", character: "RAVI", parenthetical: "swallowing hard", text: "And what about the Khabri? Someone leaked the Pier 14 manifest." },
+                    { type: "dialogue", character: "VIKRAM 'KALA' SHINDE", parenthetical: "cold smile, holstering his Tokarev", text: "In Dongri, even the rats sell information to survive, chote. Let's see whose blood washes into the Arabian Sea tonight." },
+                    { type: "transition", text: "SMASH CUT TO:" }
+                ]
+            },
+            478: {
+                sceneNumber: 478,
+                page: "PAGE 114",
+                title: "EXT. DONGRI DOCKS - PIER 14 - NIGHT (MONSOON RAIN)",
+                summary: "The standoff between Kala Shinde & Inspector Deshmukh.",
+                duration: "04:20",
+                shots: [
+                    { code: "478A", lens: "35mm Anamorphic", desc: "Wide low-angle crane shot: Rusting shipping containers glistening under harsh halogen dock lights." },
+                    { code: "478B", lens: "50mm T1.4", desc: "Slow push-in on VIKRAM 'KALA' SHINDE stepping out of the shadows, rainwater dripping off his black Pathani." },
+                    { code: "478C", lens: "75mm Anamorphic", desc: "Over-the-shoulder profile: INSPECTOR DESHMUKH's hand hovering over his Glock holster." },
+                    { code: "478D", lens: "100mm Close-Up", desc: "Extreme close-up on RAVI's trembling hand behind his back, holding a primed stun grenade." }
+                ],
+                cues: [
+                    { type: "SOUND", detail: "Heavy monsoon downpour, rolling thunder, deep cargo ship foghorn (55Hz)." },
+                    { type: "LIGHTING", detail: "High-contrast chiaroscuro: Cyan dock floodlights vs. warm amber cigarette ember." },
+                    { type: "STUNT", detail: "Squib rig check on Container #409; wet-down safety mats on pier edge." }
+                ],
+                blocks: [
+                    { type: "heading", text: "EXT. DONGRI DOCKS - PIER 14 - NIGHT (MONSOON RAIN)" },
+                    { type: "action", text: "A skeletal landscape of rusted cranes and towering steel containers. The Arabian Sea churns violently against slick concrete pilings. Lightning fractures the bruised purple sky." },
+                    { type: "action", text: "Parked nose-to-nose: Two mud-splattered Police Mahindra Boleros and Vikram's black Mercedes. High-beams slice through sheets of diagonal rain, creating blinding halos of mist." },
+                    { type: "dialogue", character: "INSPECTOR DESHMUKH", parenthetical: "stepping forward, rain dripping from his khaki peak cap", text: "Game over, Kala. Thirteen years of running Mumbai's waterfront, and it ends in the mud of Pier 14. Tell your boys to drop the iron." },
+                    { type: "action", text: "Six Crime Branch shooters rack their MP5 submachine guns in unison. Metal clicks echo sharply over the rain." },
+                    { type: "dialogue", character: "VIKRAM 'KALA' SHINDE", parenthetical: "unbothered, shielding a match to light a Wills Navy Cut", text: "Arre Deshmukh Sahab... itni baarish mein uniform kharab kar rahe ho? (takes a slow drag, exhales smoke into the beam of the headlights) You forgot who paid for your daughter's medical seat in Pune." },
+                    { type: "dialogue", character: "INSPECTOR DESHMUKH", parenthetical: "jaw tightening, eyes blazing", text: "Zabaan sambhal ke, Vikram! That debt died the night your shooters hit the Commissioner's convoy at Worli Sea Face. Tonight, there is no Vasooli, no settlement. Only a body bag." },
+                    { type: "action", text: "RAVI shifts beside Vikram, his hand inching toward the steel briefcase chained to his wrist. Deshmukh spots the movement." },
+                    { type: "dialogue", character: "RAVI", parenthetical: "voice cracking with adrenaline", text: "Bhai, look at the crane tower! Sniper laser—left flank!" },
+                    { type: "action", text: "A faint crimson dot dances across Vikram's chest, settling dead-center over his heart. Vikram doesn't flinch. Instead, he laughs—a low, chilling rumble." },
+                    { type: "dialogue", character: "VIKRAM 'KALA' SHINDE", parenthetical: "locking eyes with Deshmukh", text: "You brought a sniper to a dockyard, Inspector? Kaccha khiladi nikle tum. Look behind your Boleros." },
+                    { type: "action", text: "WHOOSH-THUD! From the tops of the surrounding shipping containers, twelve masked shooters from the Dongri Cartel rise like silhouettes out of the storm, red laser sights painting Deshmukh's entire squad." },
+                    { type: "dialogue", character: "INSPECTOR DESHMUKH", parenthetical: "freezing, breath hitching", text: "You... the Khabri told us you came alone!" },
+                    { type: "dialogue", character: "VIKRAM 'KALA' SHINDE", parenthetical: "stepping inches from Deshmukh's face, voice a lethal whisper", text: "Your Khabri is currently feeding the crabs at Sassoon Dock, Sahab. Now... let's talk about the real price of peace in Bambai." },
+                    { type: "transition", text: "HOLD ON VIKRAM'S SMIRK AS THUNDER CRACKS — CUT TO:" }
+                ]
+            },
+            479: {
+                sceneNumber: 479,
+                page: "PAGE 117",
+                title: "EXT. DONGRI DOCKS - PIER 14 (LATER) - NIGHT",
+                summary: "The standoff breaks into chaos as a third syndicate arrives.",
+                duration: "03:10",
+                shots: [
+                    { code: "479A", lens: "24mm Wide", desc: "Handheld chaotic whip-pan as headlight beams from an incoming convoy blind both factions." },
+                    { code: "479B", lens: "50mm Anamorphic", desc: "Tracking shot following Vikram diving behind a steel bollard as muzzle flashes erupt." }
+                ],
+                cues: [
+                    { type: "SOUND", detail: "Deafening gunfire echoes, shattering glass, screeching tires on wet asphalt." },
+                    { type: "LIGHTING", detail: "Strobe effect from muzzle flashes and spinning red/blue beacon lights." }
+                ],
+                blocks: [
+                    { type: "heading", text: "EXT. DONGRI DOCKS - PIER 14 (CONTINUOUS) - NIGHT" },
+                    { type: "action", text: "Before Deshmukh can utter a word, the roar of twin-turbo V8 engines shatters the tense silence. Four unmarked black Land Cruisers barrel through the dockyard gates, smashing through wooden barricades." },
+                    { type: "dialogue", character: "RAVI", parenthetical: "shouting over the engine roar", text: "Bhai! That's Suleman's Byculla gang! They came for the briefcase!" },
+                    { type: "dialogue", character: "VIKRAM 'KALA' SHINDE", parenthetical: "drawing his Tokarev in a blur", text: "Deshmukh! Shoot Suleman's boys first, or we both die in the crossfire! MOVE!" },
+                    { type: "action", text: "CRACK-BOOM! Automatic gunfire erupts from the Land Cruisers, chewing sparks out of the concrete pier. Deshmukh and Vikram dive behind the same rusted shipping container—unlikely allies forged in lead and rain." }
+                ]
+            }
+        };
+
+        // Procedural Live Beats Pool for "Generate Next Live Beat"
+        const liveBeatsPool = [
+            {
+                character: "VIKRAM 'KALA' SHINDE",
+                parenthetical: "ejecting an empty magazine, slamming a fresh one home",
+                dialogue: "Tell Suleman he's ten years too late to claim Dongri! Ravi—pop the smoke canisters now!",
+                action: "Ravi pulls the pin on two military-grade phosphorus smoke grenades. Thick crimson smoke billows across Pier 14, turning the monsoon rain into a blood-red fog."
+            },
+            {
+                character: "INSPECTOR DESHMUKH",
+                parenthetical: "wiping blood from a grazed forehead, firing blindly through the smoke",
+                dialogue: "When we survive this night, Vikram, I'm still putting handcuffs on you! You hear me?!",
+                action: "A bullet ricochets inches from Deshmukh's ear. Vikram grabs him by the collar, yanking him down behind a stack of iron pallets."
+            },
+            {
+                character: "SULEMAN (O.S.)",
+                parenthetical: "voice booming through a megaphone from the lead Land Cruiser",
+                dialogue: "Kala Bhai! Hand over the Dubai ledger and walk away! Nobody in Mumbai saves you tonight!",
+                action: "Vikram looks at the steel briefcase handcuffed to Ravi's wrist, then at the dark churning waters of the Arabian Sea."
+            }
+        ];
+
+        // ==========================================
+        // 2. APPLICATION STATE
+        // ==========================================
+        let currentSceneId = 478;
+        let selectedCharacter = 'ALL';
+        let isTeleprompterActive = false;
+        let teleprompterInterval = null;
+        let teleprompterWPM = 145;
+        let isLiveSimActive = false;
+        let liveSimInterval = null;
+        let liveBeatIndex = 0;
+
+        // Tone.js Ambience State
+        let isAmbiencePlaying = false;
+        let rainNoise = null;
+        let rainFilter = null;
+        let droneSynth = null;
+        let visualizerInterval = null;
+
+        // ==========================================
+        // 3. INITIALIZATION & RENDERING
+        // ==========================================
+        document.addEventListener('DOMContentLoaded', () => {
+            renderSceneSelector();
+            loadScene(478);
+            startLiveClock();
+        });
+
+        function startLiveClock() {
+            const clockEl = document.getElementById('live-clock');
+            setInterval(() => {
+                const now = new Date();
+                const timeStr = now.toTimeString().split(' ')[0];
+                clockEl.textContent = `${timeStr} IST`;
+            }, 1000);
+        }
+
+        function renderSceneSelector() {
+            const listEl = document.getElementById('scene-selector-list');
+            listEl.innerHTML = '';
+
+            Object.values(scriptDatabase).forEach(scene => {
+                const isActive = scene.sceneNumber === currentSceneId;
+                const btn = document.createElement('button');
+                btn.onclick = () => loadScene(scene.sceneNumber);
+                btn.className = `w-full text-left p-2.5 rounded-lg border transition-all flex items-start justify-between gap-2 ${
+                    isActive
+                        ? 'bg-crimson-500/10 border-crimson-500 text-stone-900 dark:text-white shadow-sm'
+                        : 'bg-stone-50 dark:bg-noir-850 border-stone-200 dark:border-noir-800 text-stone-600 dark:text-stone-400 hover:border-stone-400 dark:hover:border-noir-700'
+                }`;
+
+                btn.innerHTML = `
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-mono text-xs font-bold ${isActive ? 'text-crimson-600 dark:text-crimson-400' : ''}">SC. ${scene.sceneNumber}</span>
+                            ${isActive ? '<span class="text-[9px] font-mono px-1.5 py-0.2 rounded bg-crimson-500 text-white font-bold">ON AIR</span>' : ''}
+                        </div>
+                        <p class="text-[11px] font-medium line-clamp-1 mt-0.5">${scene.summary}</p>
+                    </div>
+                    <span class="font-mono text-[10px] text-stone-400 shrink-0">${scene.duration}</span>
+                `;
+                listEl.appendChild(btn);
+            });
+        }
+
+        function loadScene(sceneId) {
+            currentSceneId = sceneId;
+            selectedCharacter = 'ALL';
+            const scene = scriptDatabase[sceneId];
+
+            // Update Header & Page Badges
+            document.getElementById('header-scene-num').textContent = scene.sceneNumber;
+            document.getElementById('page-number-badge').textContent = scene.page;
+
+            renderSceneSelector();
+            renderScreenplay(scene);
+            renderCharacterFilters(scene);
+            renderDirectorSidebar(scene);
+            scrollToTopScript();
+        }
+
+        function renderScreenplay(scene) {
+            const container = document.getElementById('screenplay-content');
+            container.innerHTML = '';
+
+            scene.blocks.forEach((block, idx) => {
+                const wrapper = document.createElement('div');
+                wrapper.dataset.index = idx;
+
+                if (block.type === 'heading') {
+                    wrapper.className = 'sp-scene-heading bg-stone-200/70 dark:bg-noir-850/90 text-stone-900 dark:text-gold-400 rounded-r-md';
+                    wrapper.textContent = `${scene.sceneNumber}   ${block.text}   ${scene.sceneNumber}`;
+                } else if (block.type === 'action') {
+                    wrapper.className = 'sp-action text-stone-800 dark:text-stone-200';
+                    wrapper.textContent = block.text;
+                } else if (block.type === 'transition') {
+                    wrapper.className = 'sp-transition text-stone-700 dark:text-stone-400';
+                    wrapper.textContent = block.text;
+                } else if (block.type === 'note') {
+                    wrapper.className = 'my-4 p-3 rounded-lg bg-gold-500/10 border-l-4 border-gold-500 font-mono text-xs text-gold-800 dark:text-gold-300';
+                    wrapper.innerHTML = `<span class="font-bold uppercase">[DIRECTOR'S LIVE NOTE]:</span> ${escapeHTML(block.text)}`;
+                } else if (block.type === 'dialogue') {
+                    wrapper.className = 'dialogue-block px-2';
+                    wrapper.dataset.character = block.character;
+
+                    // Apply character filter state if active
+                    if (selectedCharacter !== 'ALL') {
+                        if (block.character.includes(selectedCharacter)) {
+                            wrapper.classList.add('highlighted');
+                        } else {
+                            wrapper.classList.add('dimmed');
+                        }
+                    }
+
+                    let html = `<div class="sp-character text-stone-900 dark:text-white">${escapeHTML(block.character)}</div>`;
+                    if (block.parenthetical) {
+                        html += `<div class="sp-parenthetical text-stone-600 dark:text-stone-400">(${escapeHTML(block.parenthetical)})</div>`;
+                    }
+                    html += `<div class="sp-dialogue text-stone-900 dark:text-stone-100">${escapeHTML(block.text)}</div>`;
+                    wrapper.innerHTML = html;
+                }
+
+                container.appendChild(wrapper);
+            });
+        }
+
+        function renderCharacterFilters(scene) {
+            const listEl = document.getElementById('character-filter-list');
+            listEl.innerHTML = '';
+
+            // Extract unique characters in this scene
+            const chars = new Set();
+            scene.blocks.forEach(b => {
+                if (b.type === 'dialogue' && b.character) {
+                    // Clean "(O.S.)" or "(V.O.)" for clean grouping
+                    const cleanName = b.character.replace(/\s*\(.*?\)\s*/g, '').trim();
+                    chars.add(cleanName);
+                }
+            });
+
+            chars.forEach(charName => {
+                const isSelected = selectedCharacter === charName;
+                const btn = document.createElement('button');
+                btn.onclick = () => setCharacterFilter(isSelected ? 'ALL' : charName);
+                btn.className = `w-full text-left px-3 py-2 rounded-lg font-mono text-xs border transition-all flex items-center justify-between ${
+                    isSelected
+                        ? 'bg-gold-500/20 border-gold-500 text-gold-700 dark:text-gold-300 font-bold'
+                        : 'bg-stone-50 dark:bg-noir-850 border-stone-200 dark:border-noir-800 text-stone-700 dark:text-stone-300 hover:border-gold-500/50'
+                }`;
+                btn.innerHTML = `
+                    <span class="truncate">${escapeHTML(charName)}</span>
+                    <span class="w-2 h-2 rounded-full ${isSelected ? 'bg-gold-400' : 'bg-stone-400 dark:bg-noir-700'}"></span>
+                `;
+                listEl.appendChild(btn);
+            });
+        }
+
+        function setCharacterFilter(charName) {
+            selectedCharacter = charName;
+            const scene = scriptDatabase[currentSceneId];
+            renderCharacterFilters(scene);
+            renderScreenplay(scene);
+            if (charName !== 'ALL') {
+                showToast(`Highlighting lines for: ${charName}`);
+            }
+        }
+
+        function renderDirectorSidebar(scene) {
+            // Shots
+            const shotContainer = document.getElementById('shot-list-container');
+            shotContainer.innerHTML = scene.shots.map(shot => `
+                <div class="p-2.5 rounded-lg bg-stone-50 dark:bg-noir-850 border border-stone-200 dark:border-noir-800 text-xs">
+                    <div class="flex items-center justify-between font-mono mb-1">
+                        <span class="font-bold text-crimson-600 dark:text-crimson-400">SHOT ${shot.code}</span>
+                        <span class="text-[10px] px-1.5 py-0.5 rounded bg-stone-200 dark:bg-noir-800 text-stone-600 dark:text-stone-300">${shot.lens}</span>
+                    </div>
+                    <p class="text-stone-600 dark:text-stone-300 leading-relaxed">${shot.desc}</p>
+                </div>
+            `).join('');
+
+            // Cues
+            const cuesContainer = document.getElementById('cues-container');
+            cuesContainer.innerHTML = scene.cues.map(cue => `
+                <div class="p-2.5 rounded-lg bg-stone-50 dark:bg-noir-850 border border-stone-200 dark:border-noir-800">
+                    <span class="font-mono font-bold text-[10px] uppercase tracking-wider text-gold-600 dark:text-gold-400 block mb-0.5">${cue.type}</span>
+                    <p class="text-stone-600 dark:text-stone-300">${cue.detail}</p>
+                </div>
+            `).join('');
+        }
+
+        // ==========================================
+        // 4. INTERACTIVE LIVE SCRIPT FEATURES
+        // ==========================================
+        function toggleCharacterInput() {
+            const type = document.getElementById('rev-type').value;
+            const charWrap = document.getElementById('rev-char-wrapper');
+            const parenInput = document.getElementById('rev-parenthetical');
+            if (type === 'dialogue') {
+                charWrap.classList.remove('hidden');
+                parenInput.classList.remove('hidden');
+            } else {
+                charWrap.classList.add('hidden');
+                parenInput.classList.add('hidden');
+            }
+        }
+
+        function handleAddRevision(e) {
+            e.preventDefault();
+            const type = document.getElementById('rev-type').value;
+            const character = document.getElementById('rev-character').value.trim().toUpperCase() || 'UNKNOWN';
+            const parenthetical = document.getElementById('rev-parenthetical').value.trim();
+            const text = document.getElementById('rev-text').value.trim();
+
+            if (!text) return;
+
+            const scene = scriptDatabase[currentSceneId];
+            if (type === 'dialogue') {
+                scene.blocks.push({
+                    type: 'dialogue',
+                    character: character,
+                    parenthetical: parenthetical || null,
+                    text: text
+                });
+            } else if (type === 'action') {
+                scene.blocks.push({
+                    type: 'action',
+                    text: text
+                });
+            } else {
+                scene.blocks.push({
+                    type: 'note',
+                    text: text
+                });
+            }
+
+            // Reset inputs
+            document.getElementById('rev-text').value = '';
+            document.getElementById('rev-parenthetical').value = '';
+
+            // Re-render & scroll to bottom
+            renderCharacterFilters(scene);
+            renderScreenplay(scene);
+            const container = document.getElementById('script-scroll-container');
+            container.scrollTo({ top: container.scrollHeight, behavior: 'smooth' });
+
+            showToast('Live revision appended to Scene ' + currentSceneId);
+        }
+
+        function generateNextLiveBeat() {
+            const beat = liveBeatsPool[liveBeatIndex % liveBeatsPool.length];
+            liveBeatIndex++;
+
+            const scene = scriptDatabase[currentSceneId];
+            scene.blocks.push({ type: 'action', text: beat.action });
+            scene.blocks.push({
+                type: 'dialogue',
+                character: beat.character,
+                parenthetical: beat.parenthetical,
+                text: beat.dialogue
+            });
+
+            renderCharacterFilters(scene);
+            renderScreenplay(scene);
+
+            const container = document.getElementById('script-scroll-container');
+            container.scrollTo({ top: container.scrollHeight, behavior: 'smooth' });
+            showToast(`New live beat generated for ${beat.character}`);
+        }
+
+        function toggleLiveStreamMode() {
+            isLiveSimActive = !isLiveSimActive;
+            const btn = document.getElementById('btn-live-sim');
+            const label = document.getElementById('live-sim-label');
+            const indicator = document.getElementById('live-typing-indicator');
+
+            if (isLiveSimActive) {
+                btn.classList.add('ring-2', 'ring-gold-400');
+                label.textContent = 'STREAMING...';
+                indicator.classList.remove('hidden');
+                showToast('Connected to Writers\' Room Live Feed (Auto-generating beats)');
+
+                liveSimInterval = setInterval(() => {
+                    generateNextLiveBeat();
+                }, 6500);
+            } else {
+                btn.classList.remove('ring-2', 'ring-gold-400');
+                label.textContent = 'LIVE SYNC';
+                indicator.classList.add('hidden');
+                clearInterval(liveSimInterval);
+                showToast('Live stream paused.');
+            }
+        }
+
+        // ==========================================
+        // 5. TELEPROMPTER AUTO-SCROLL ENGINE
+        // ==========================================
+        function toggleTeleprompter() {
+            isTeleprompterActive = !isTeleprompterActive;
+            const bar = document.getElementById('teleprompter-bar');
+            const btn = document.getElementById('btn-teleprompter');
+
+            if (isTeleprompterActive) {
+                bar.classList.remove('hidden');
+                btn.classList.add('border-crimson-500', 'bg-crimson-500/10');
+                startTeleprompterScroll();
+                showToast(`Teleprompter engaged at ${teleprompterWPM} WPM`);
+            } else {
+                bar.classList.add('hidden');
+                btn.classList.remove('border-crimson-500', 'bg-crimson-500/10');
+                clearInterval(teleprompterInterval);
+            }
+        }
+
+        function updateWPM(val) {
+            teleprompterWPM = parseInt(val, 10);
+            document.getElementById('wpm-display').textContent = `${teleprompterWPM} WPM`;
+            if (isTeleprompterActive) {
+                clearInterval(teleprompterInterval);
+                startTeleprompterScroll();
+            }
+        }
+
+        function startTeleprompterScroll() {
+            const container = document.getElementById('script-scroll-container');
+            // Convert WPM roughly to pixels per tick (50ms)
+            const pxPerTick = (teleprompterWPM / 145) * 1.1;
+
+            teleprompterInterval = setInterval(() => {
+                if (container.scrollTop + container.clientHeight >= container.scrollHeight - 2) {
+                    // Reached end of scene
+                    toggleTeleprompter();
+                    showToast('End of scene reached.');
+                } else {
+                    container.scrollTop += pxPerTick;
+                }
+            }, 40);
+        }
+
+        function scrollToTopScript() {
+            const container = document.getElementById('script-scroll-container');
+            container.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ==========================================
+        // 6. TONE.JS PROCEDURAL NOIR & MONSOON AUDIO
+        // ==========================================
+        async function toggleAmbience() {
+            const label = document.getElementById('ambience-label');
+            const btn = document.getElementById('btn-ambience');
+
+            if (!isAmbiencePlaying) {
+                try {
+                    await Tone.start();
+
+                    // Monsoon Rain (Pink Noise through Bandpass/Lowpass Filter)
+                    rainFilter = new Tone.Filter(650, "lowpass").toDestination();
+                    rainNoise = new Tone.Noise("pink").connect(rainFilter);
+                    rainNoise.volume.value = -18;
+                    rainNoise.start();
+
+                    // Gritty Neo-Noir Sub-Bass Drone
+                    droneSynth = new Tone.Synth({
+                        oscillator: { type: "sawtooth" },
+                        envelope: { attack: 2, decay: 1, sustain: 0.8, release: 3 }
+                    });
+                    const droneFilter = new Tone.Filter(110, "lowpass").toDestination();
+                    droneSynth.connect(droneFilter);
+                    droneSynth.volume.value = -22;
+                    droneSynth.triggerAttack("D1");
+
+                    isAmbiencePlaying = true;
+                    label.textContent = 'SET AUDIO: ON';
+                    btn.classList.add('border-gold-500', 'text-gold-600', 'dark:text-gold-400');
+                    startVisualizer();
+                    showToast('Monsoon rain & noir drone synth active.');
+                } catch (err) {
+                    console.error(err);
+                    showToast('Audio context blocked. Click again to enable.');
+                }
+            } else {
+                if (rainNoise) { rainNoise.stop(); rainNoise.dispose(); }
+                if (droneSynth) { droneSynth.triggerRelease(); droneSynth.dispose(); }
+                isAmbiencePlaying = false;
+                label.textContent = 'SET AUDIO: OFF';
+                btn.classList.remove('border-gold-500', 'text-gold-600', 'dark:text-gold-400');
+                stopVisualizer();
+            }
+        }
+
+        function startVisualizer() {
+            const bars = document.querySelectorAll('#visualizer-bars span');
+            visualizerInterval = setInterval(() => {
+                bars.forEach(bar => {
+                    const h = Math.floor(Math.random() * 12) + 3;
+                    bar.style.height = `${h}px`;
+                    bar.classList.remove('bg-stone-400', 'dark:bg-stone-600');
+                    bar.classList.add('bg-gold-500');
+                });
+            }, 140);
+        }
+
+        function stopVisualizer() {
+            clearInterval(visualizerInterval);
+            const bars = document.querySelectorAll('#visualizer-bars span');
+            bars.forEach((bar, i) => {
+                bar.style.height = `${(i % 3 + 1) * 4}px`;
+                bar.classList.add('bg-stone-400', 'dark:bg-stone-600');
+                bar.classList.remove('bg-gold-500');
+            });
+        }
+
+        // ==========================================
+        // 7. UTILITIES: THEME, CLIPBOARD & TOASTS
+        // ==========================================
+        function toggleTheme() {
+            const htmlEl = document.documentElement;
+            if (htmlEl.classList.contains('dark')) {
+                htmlEl.classList.remove('dark');
+                showToast('Daylight Script Mode enabled.');
+            } else {
+                htmlEl.classList.add('dark');
+                showToast('Night Noir Mode enabled.');
+            }
+        }
+
+        function copyScriptToClipboard() {
+            const scene = scriptDatabase[currentSceneId];
+            let formattedText = `MUMBAI GANGSTER - CHAPTER 69 - SCENE ${scene.sceneNumber}\n${scene.title}\n==================================================\n\n`;
+
+            scene.blocks.forEach(b => {
+                if (b.type === 'heading') formattedText += `${b.text}\n\n`;
+                else if (b.type === 'action') formattedText += `${b.text}\n\n`;
+                else if (b.type === 'transition') formattedText += `\t\t\t\t${b.text}\n\n`;
+                else if (b.type === 'note') formattedText += `[DIRECTOR NOTE: ${b.text}]\n\n`;
+                else if (b.type === 'dialogue') {
+                    formattedText += `\t\t${b.character}\n`;
+                    if (b.parenthetical) formattedText += `\t(${b.parenthetical})\n`;
+                    formattedText += `\t${b.text}\n\n`;
+                }
+            });
+
+            // Safe iFrame-compatible clipboard copy using execCommand
+            const tempTextArea = document.createElement('textarea');
+            tempTextArea.value = formattedText;
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            try {
+                document.execCommand('copy');
+                const btnText = document.getElementById('copy-btn-text');
+                btnText.textContent = 'COPIED!';
+                showToast(`Scene ${scene.sceneNumber} copied to clipboard.`);
+                setTimeout(() => { btnText.textContent = 'COPY SCRIPT'; }, 2000);
+            } catch (err) {
+                showToast('Unable to copy script.');
+            }
+            document.body.removeChild(tempTextArea);
+        }
+
+        function showToast(msg) {
+            const banner = document.getElementById('toast-banner');
+            const msgEl = document.getElementById('toast-message');
+            msgEl.textContent = msg;
+            banner.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                banner.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, tag => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                "'": '&#39;',
+                '"': '&quot;'
+            }[tag]));
+        }
+    </script>
+</body>
+</html>
